@@ -28,7 +28,7 @@ const oc=el('section','onchain');
 const row=(l,id)=>{const r=el('div','row');const b=el('b',null,'—');b.id=id;r.append(el('span',null,l),b);return r};
 const dp=el('div','stats');const dh=el('div','sh','Solana DeFi');dh.style.marginBottom='10px';
 dp.append(dh,row('Total value locked','dTvl'),row('24h change','dChg'),row('Chain rank by TVL','dRank'));
-const mp=el('div','stats');const mh=el('div','sh','(Big SOL moves (≥200 SOL, last ~2 min)');mh.style.marginBottom='6px';
+const mp=el('div','stats');const mh=el('div','sh',' Big SOL moves (≥200 SOL, last ~2 min)');mh.style.marginBottom='6px';
 const list=el('div');list.id='mvList';list.appendChild(el('div','mv','loading…'));
 mp.append(mh,list);oc.append(dp,mp);
 anchor.before(s1,g,s2,oc);
