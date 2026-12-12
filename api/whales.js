@@ -1,5 +1,5 @@
 const RPC = process.env.SOLANA_RPC_URL || 'https://api.mainnet-beta.solana.com';
-const MIN_SOL = 1000;
+const MIN_SOL = 200;
 
 async function rpc(method, params = []) {
   const r = await fetch(RPC, {
