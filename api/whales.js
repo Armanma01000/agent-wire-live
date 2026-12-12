@@ -43,7 +43,7 @@ function scan(block, slot) {
 export default async function handler(req, res) {
   try {
     const head = await rpc('getSlot', [{ commitment: 'finalized' }]);
-    const slots = [3, 9, 15].map(n => head - n);
+     const slots = [3, 150, 300, 450].map(n => head - n);
     const results = await Promise.allSettled(
       slots.map(s =>
         rpc('getBlock', [s, { encoding: 'json', transactionDetails: 'accounts', rewards: false, maxSupportedTransactionVersion: 0 }])
