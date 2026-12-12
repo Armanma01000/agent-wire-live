@@ -6,6 +6,7 @@ async function rpc(method, params = []) {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ jsonrpc: '2.0', id: 1, method, params }),
+    signal: AbortSignal.timeout(7000),
   });
   const j = await r.json();
   if (j.error) throw new Error(j.error.message);
@@ -42,19 +43,19 @@ function scan(block, slot) {
 export default async function handler(req, res) {
   try {
     const head = await rpc('getSlot', [{ commitment: 'finalized' }]);
-    const slots = [3, 9, 15, 21, 27, 33].map(n => head - n);
+    const slots = [3, 9, 15].map(n => head - n);
     const results = await Promise.allSettled(
       slots.map(s =>
         rpc('getBlock', [s, { encoding: 'json', transactionDetails: 'accounts', rewards: false, maxSupportedTransactionVersion: 0 }])
           .then(b => scan(b, s))
       )
     );
-    if (results.every(r => r.status === 'rejected')) throw new Error('no blocks');
+    if (results.every(r => r.status === 'rejected')) throw new Error(String(results[0].reason && results[0].reason.message));
     const moves = results.filter(r => r.status === 'fulfilled').flatMap(r => r.value);
     moves.sort((a, b) => b.sol - a.sol);
     res.setHeader('Cache-Control', 's-maxage=30, stale-while-revalidate=60');
     res.status(200).json({ threshold: MIN_SOL, moves: moves.slice(0, 8), updated: Date.now() });
   } catch (e) {
-    res.status(502).json({ error: 'Large-transfer data unavailable.' });
+    res.status(502).json({ error: 'Large-transfer data unavailable.', detail: String(e && e.message).slice(0, 200) });
   }
 }
