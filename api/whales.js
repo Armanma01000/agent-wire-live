@@ -46,7 +46,7 @@ export default async function handler(req, res) {
      const slots = [3, 60, 120].map(n => head - n);
     const results = await Promise.allSettled(
       slots.map(s =>
-        rpc('getBlock', [s, { encoding: 'json', transactionDetails: 'accounts', rewards: false, maxSupportedTransactionVersion: 0 }])
+        rpc('getBlock', [s, { encoding: 'json', transactionDetails: 'accounts', rewards: false, maxSupportedTransactionVersion: 1 }])
           .then(b => scan(b, s))
       )
     );
