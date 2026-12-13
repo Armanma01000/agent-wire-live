@@ -1,11 +1,11 @@
 const headers = process.env.COINGECKO_KEY ? { 'x-cg-demo-api-key': process.env.COINGECKO_KEY } : {};
 
 async function getTokens() {
-  const url = 'https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&category=solana-ecosystem&order=market_cap_desc&per_page=12&page=1&price_change_percentage=24h';
+  const url = 'https://api.coingecko.com/api/v3/coins/markets?vs_currency=usd&category=solana-ecosystem&order=market_cap_desc&per_page=30&page=1&price_change_percentage=24h';
   const r = await fetch(url, { headers, signal: AbortSignal.timeout(8000) });
   if (!r.ok) throw new Error('coingecko ' + r.status);
   const j = await r.json();
-  return j.slice(0, 10).map(c => ({
+  return j.filter(c => !(c.current_price > 0.97 && c.current_price < 1.03)).slice(0, 10).map(c => ({
     symbol: String(c.symbol || '').toUpperCase(),
     name: c.name,
     price: c.current_price,
