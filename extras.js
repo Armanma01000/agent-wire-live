@@ -68,3 +68,4 @@ window.run=async function(raw){
 };
 ['tvl','whales'].forEach(n=>{const x=document.createElement('button');x.textContent=n;x.onclick=()=>window.run(n);document.getElementById('chips').insertBefore(x,document.getElementById('chips').lastChild)});
 })();
+document.head.appendChild(Object.assign(document.createElement('script'),{src:'/tokens.js'}));
